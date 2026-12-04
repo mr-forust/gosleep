@@ -17,9 +17,7 @@ concurrency:
 jobs:
   workflow-shell:
     name: Workflow, shell, and Compose
-    runs-on: >-
-      ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+    runs-on: vps-pr
     timeout-minutes: 15
     permissions:
       contents: read
@@ -57,9 +55,7 @@ jobs:
         run: bash .gitea/workflows/run-rust.sh verify
 
   lint-yaml:
-    runs-on: >-
-      ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+    runs-on: vps-pr
     timeout-minutes: 10
     steps:
       - name: Checkout repository
@@ -116,9 +112,7 @@ jobs:
     name: CI summary
     if: always()
     needs: [workflow-shell, rust, lint-yaml, build]
-    runs-on: >-
-      ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+    runs-on: vps-pr
     timeout-minutes: 5
     steps:
       - name: Report every job result
