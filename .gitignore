@@ -15,3 +15,4 @@
 /.ralph-tui/iterations/
 /.ralph-tui/reports/
 tasks/prd*
+.serena/
