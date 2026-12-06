@@ -16,3 +16,6 @@
 /.ralph-tui/reports/
 tasks/prd*
 .serena/
+
+.ralph-tui/
+graphify-out/
