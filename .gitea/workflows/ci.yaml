@@ -19,7 +19,7 @@ jobs:
     name: Workflow, shell, and Compose
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -59,7 +59,7 @@ jobs:
   lint-yaml:
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
     timeout-minutes: 10
     steps:
       - name: Checkout repository
@@ -118,7 +118,7 @@ jobs:
     needs: [workflow-shell, rust, lint-yaml, build]
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-light' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
     timeout-minutes: 5
     steps:
       - name: Report every job result
