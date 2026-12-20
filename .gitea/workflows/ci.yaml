@@ -19,7 +19,7 @@ jobs:
     name: Workflow, shell, and Compose
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'light-check' || 'light-check' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -36,7 +36,7 @@ jobs:
     name: Rust tests and lint (workstation)
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'workstation-build' || 'workstation-pr' }}
+          && github.ref == 'refs/heads/main' && 'heavy-build' || 'heavy-check' }}
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -59,7 +59,7 @@ jobs:
   lint-yaml:
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'light-check' || 'light-check' }}
     timeout-minutes: 10
     steps:
       - name: Checkout repository
@@ -84,7 +84,7 @@ jobs:
     name: Release build (workstation)
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'workstation-build' || 'workstation-pr' }}
+          && github.ref == 'refs/heads/main' && 'heavy-build' || 'heavy-check' }}
     timeout-minutes: 30
     steps:
       - name: Checkout repository
@@ -118,7 +118,7 @@ jobs:
     needs: [workflow-shell, rust, lint-yaml, build]
     runs-on: >-
       ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && github.ref == 'refs/heads/main' && 'vps-pr' || 'vps-pr' }}
+          && github.ref == 'refs/heads/main' && 'light-check' || 'light-check' }}
     timeout-minutes: 5
     steps:
       - name: Report every job result
